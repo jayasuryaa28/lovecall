@@ -1,0 +1,277 @@
+/* ══════════════════════════════════════════════
+   LUMINA — VIDEO CALL UI
+══════════════════════════════════════════════ */
+
+/* ── CALL CONTAINER ──────────────────────────── */
+#page-call { padding: 0; }
+
+.call-container {
+  position: relative;
+  width: 100%; height: 100vh;
+  background: #000;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── REMOTE VIDEO ────────────────────────────── */
+.remote-video {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  transition: opacity 0.4s;
+}
+
+.remote-overlay {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  text-align: center;
+  display: none;
+}
+
+.remote-overlay.visible { display: block; }
+
+.remote-avatar {
+  width: 100px; height: 100px;
+  border-radius: 50%;
+  background: var(--glass);
+  border: 2px solid var(--accent-border);
+  font-size: 56px;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 16px;
+  box-shadow: 0 0 60px var(--accent-shadow);
+  animation: float 3s ease-in-out infinite;
+}
+
+.remote-name {
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: #fff;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.8);
+}
+
+/* ── SPEAKING WAVES ──────────────────────────── */
+.speaking-waves {
+  position: absolute;
+  bottom: 110px; left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 3px;
+  align-items: flex-end;
+  height: 24px;
+  z-index: 5;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.speaking-waves.active { opacity: 1; }
+
+.speaking-waves span {
+  width: 3px;
+  border-radius: 3px;
+  background: var(--accent);
+  animation: waveBar 0.8s ease-in-out infinite alternate;
+}
+
+.speaking-waves span:nth-child(1) { height: 8px; animation-delay: 0s; }
+.speaking-waves span:nth-child(2) { height: 18px; animation-delay: 0.1s; }
+.speaking-waves span:nth-child(3) { height: 24px; animation-delay: 0.2s; }
+.speaking-waves span:nth-child(4) { height: 16px; animation-delay: 0.3s; }
+.speaking-waves span:nth-child(5) { height: 10px; animation-delay: 0.4s; }
+
+@keyframes waveBar {
+  from { transform: scaleY(0.4); }
+  to { transform: scaleY(1); }
+}
+
+/* ── CONNECTION QUALITY ──────────────────────── */
+.conn-quality {
+  position: absolute;
+  top: 80px; left: 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 6px 12px;
+  z-index: 10;
+  font-size: 11px;
+  color: rgba(255,255,255,0.7);
+}
+
+.quality-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #4ade80;
+  animation: qualityPulse 2s ease-in-out infinite;
+}
+
+.quality-dot.poor { background: #ef4444; }
+.quality-dot.fair { background: #f59e0b; }
+
+@keyframes qualityPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ── LOCAL VIDEO ─────────────────────────────── */
+.local-video-wrap {
+  position: absolute;
+  top: 80px; right: 16px;
+  width: 120px; height: 165px;
+  border-radius: 16px;
+  overflow: hidden;
+  z-index: 10;
+  cursor: grab;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.6), 0 0 0 2px var(--accent-border);
+  transition: box-shadow 0.2s;
+  touch-action: none;
+}
+
+.local-video-wrap:active { cursor: grabbing; box-shadow: 0 16px 48px rgba(0,0,0,0.8), 0 0 0 2px var(--accent); }
+
+.local-video-wrap video {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.local-avatar-fallback {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  background: var(--bg);
+}
+
+.local-avatar-fallback.visible { display: flex; }
+
+.local-name {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,0.7));
+  padding: 8px 6px 4px;
+  font-size: 11px;
+  color: #fff;
+  text-align: center;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.local-drag-handle {
+  position: absolute;
+  top: 4px; right: 6px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+  pointer-events: none;
+}
+
+@media (min-width: 640px) {
+  .local-video-wrap { width: 160px; height: 220px; top: 90px; right: 24px; }
+}
+
+/* ── CALL DOCK ───────────────────────────────── */
+.call-dock {
+  position: absolute;
+  bottom: 28px; left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(24px) saturate(1.5);
+  -webkit-backdrop-filter: blur(24px) saturate(1.5);
+  border-radius: 60px;
+  border: 1px solid rgba(255,255,255,0.1);
+  z-index: 10;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.call-dock.hidden-dock {
+  transform: translateX(-50%) translateY(120%);
+  opacity: 0;
+}
+
+.dock-btn {
+  position: relative;
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  flex-shrink: 0;
+}
+
+.dock-btn svg { width: 22px; height: 22px; }
+
+.dock-btn:hover {
+  background: rgba(255,255,255,0.2);
+  transform: scale(1.08);
+  border-color: rgba(255,255,255,0.3);
+}
+
+.dock-btn.muted, .dock-btn.cam-off {
+  background: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.4);
+  border-color: rgba(255,255,255,0.08);
+}
+
+.dock-btn.active-screen {
+  background: var(--accent-glass);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+/* End call */
+.end-call-btn {
+  background: rgba(220, 38, 38, 0.8) !important;
+  border-color: rgba(220, 38, 38, 0.6) !important;
+  width: 56px; height: 56px;
+  animation: endPulse 3s ease-in-out infinite;
+}
+
+.end-call-btn:hover {
+  background: rgb(220, 38, 38) !important;
+  box-shadow: 0 0 24px rgba(220, 38, 38, 0.6) !important;
+  transform: scale(1.1) !important;
+}
+
+@keyframes endPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(220, 38, 38, 0); }
+}
+
+/* Chat badge */
+.chat-badge {
+  position: absolute;
+  top: 4px; right: 4px;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.icon-off.hidden, .icon-on.hidden { display: none; }
+
+@media (max-width: 480px) {
+  .call-dock { gap: 6px; padding: 10px 12px; bottom: 16px; }
+  .dock-btn { width: 46px; height: 46px; }
+  .dock-btn svg { width: 19px; height: 19px; }
+  .end-call-btn { width: 50px; height: 50px; }
+}

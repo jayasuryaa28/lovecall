@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a12" />
+  <meta name="description" content="Lumina — Private moments. Secure conversations." />
+  <title>Lumina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="main.css" />
+  <link rel="stylesheet" href="themes.css" />
+  <link rel="stylesheet" href="components.css" />
+  <link rel="stylesheet" href="call.css" />
+  <link rel="stylesheet" href="chat.css" />
+</head>
+<body data-theme="midnight" data-page="home">
+
+  <!-- AMBIENT CANVAS -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <div class="brand">
+        <span class="brand-icon">◈</span>
+        <span class="brand-name">Lumina</span>
+      </div>
+      <div class="nav-links">
+        <button class="nav-btn" onclick="openPanel('settings')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </button>
+        <button class="nav-btn" onclick="openPanel('themes')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 0 20"/><path d="M12 2v20M2 12h20"/></svg>
+          <span>Themes</span>
+        </button>
+        <button class="nav-btn" onclick="openPanel('about')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span>About</span>
+        </button>
+        <button class="nav-btn" onclick="openPanel('privacy')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Privacy</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══════════════════ HOME PAGE ══════════════════ -->
+  <section class="page active" id="page-home">
+    <div class="home-content">
+      <div class="greeting-wrap">
+        <h1 class="greeting">Hii <span class="heart">❤️</span></h1>
+        <p class="subtitle">Private moments. Secure conversations.</p>
+      </div>
+      <div class="hero-actions">
+        <button class="hero-btn btn-create" onclick="navigate('create-room')">
+          <span class="btn-glow"></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="20" height="15" rx="2"/><path d="M16 7V5a2 2 0 0 0-4 0v2"/><path d="M8 7V5a2 2 0 0 0-4 0v2"/><line x1="12" y1="12" x2="12" y2="17"/><line x1="9.5" y1="14.5" x2="14.5" y2="14.5"/></svg>
+          Create Room
+        </button>
+        <button class="hero-btn btn-join" onclick="navigate('join-room')">
+          <span class="btn-glow"></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+          Join Room
+        </button>
+        <button class="hero-btn btn-chat" onclick="navigate('chat')">
+          <span class="btn-glow"></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Chat
+        </button>
+      </div>
+    </div>
+    <div class="floating-hearts" id="floatingHearts"></div>
+  </section>
+
+  <!-- ══════════════════ CREATE ROOM PAGE ══════════════════ -->
+  <section class="page" id="page-create-room">
+    <div class="page-container">
+      <button class="back-btn" onclick="navigate('home')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="glass-card">
+        <h2 class="card-title">Create Room</h2>
+        <p class="card-sub">Set up your private space</p>
+
+        <!-- Avatar Selection -->
+        <div class="section-label">Choose Avatar</div>
+        <div class="avatar-grid" id="createAvatarGrid"></div>
+
+        <!-- Name Input -->
+        <div class="section-label">Your Name</div>
+        <div class="input-wrap">
+          <input type="text" id="createName" class="luxury-input" placeholder="Enter your name..." maxlength="24" />
+        </div>
+
+        <!-- Room Code -->
+        <div class="section-label">Room Code</div>
+        <div class="code-display-wrap">
+          <div class="code-display" id="createRoomCode">—</div>
+          <button class="icon-btn" onclick="regenerateRoomCode()" title="Regenerate">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          </button>
+        </div>
+
+        <button class="primary-btn" onclick="enterRoom('create')">
+          <span class="btn-shine"></span>
+          Enter Room
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ JOIN ROOM PAGE ══════════════════ -->
+  <section class="page" id="page-join-room">
+    <div class="page-container">
+      <button class="back-btn" onclick="navigate('home')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="glass-card">
+        <h2 class="card-title">Join Room</h2>
+        <p class="card-sub">Enter a shared room code</p>
+
+        <div class="section-label">Choose Avatar</div>
+        <div class="avatar-grid" id="joinAvatarGrid"></div>
+
+        <div class="section-label">Your Name</div>
+        <div class="input-wrap">
+          <input type="text" id="joinName" class="luxury-input" placeholder="Enter your name..." maxlength="24" />
+        </div>
+
+        <div class="section-label">Room Code</div>
+        <div class="input-wrap">
+          <input type="text" id="joinRoomCode" class="luxury-input code-input" placeholder="e.g. 8GR-H1K" maxlength="10" />
+        </div>
+
+        <button class="primary-btn" onclick="enterRoom('join')">
+          <span class="btn-shine"></span>
+          Enter Room
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ WAITING ROOM ══════════════════ -->
+  <section class="page" id="page-waiting">
+    <div class="waiting-container">
+      <video id="localVideoWaiting" autoplay muted playsinline class="waiting-video"></video>
+      <div class="waiting-overlay">
+        <div class="waiting-card">
+          <div class="waiting-avatar" id="waitingAvatar"></div>
+          <div class="waiting-name" id="waitingName">You</div>
+          <div class="waiting-pulse">
+            <div class="pulse-ring"></div>
+            <div class="pulse-ring delay-1"></div>
+            <div class="pulse-ring delay-2"></div>
+          </div>
+          <p class="waiting-text">Waiting for partner...</p>
+          <div class="room-code-share">
+            <span class="code-label">Room Code</span>
+            <div class="code-badge" id="waitingRoomCode"></div>
+            <div class="share-actions">
+              <button class="share-btn" onclick="copyRoomCode()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copy
+              </button>
+              <button class="share-btn" onclick="shareRoomCode()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                Share
+              </button>
+            </div>
+          </div>
+          <div class="waiting-controls">
+            <button class="control-pill" id="waitingMicBtn" onclick="toggleWaitingMic()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            </button>
+            <button class="control-pill" id="waitingCamBtn" onclick="toggleWaitingCam()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ VIDEO CALL PAGE ══════════════════ -->
+  <section class="page" id="page-call">
+    <div class="call-container">
+      <!-- Remote Video -->
+      <video id="remoteVideo" autoplay playsinline class="remote-video"></video>
+      <div class="remote-overlay" id="remoteOverlay">
+        <div class="remote-avatar" id="remoteAvatar"></div>
+        <div class="remote-name" id="remoteName">Connecting...</div>
+      </div>
+
+      <!-- Speaking indicator -->
+      <div class="speaking-waves" id="speakingWaves">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <!-- Connection quality -->
+      <div class="conn-quality" id="connQuality">
+        <span class="quality-dot"></span>
+        <span class="quality-label">Connected</span>
+      </div>
+
+      <!-- Local Video (draggable) -->
+      <div class="local-video-wrap" id="localVideoWrap">
+        <video id="localVideo" autoplay muted playsinline></video>
+        <div class="local-avatar-fallback" id="localAvatarFallback"></div>
+        <div class="local-name" id="localName"></div>
+        <div class="local-drag-handle">⠿</div>
+      </div>
+
+      <!-- Bottom Controls Dock -->
+      <div class="call-dock" id="callDock">
+        <button class="dock-btn" id="micBtn" onclick="toggleMic()" title="Microphone">
+          <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          <svg class="icon-off hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="1" y1="1" x2="23" y2="23"/><path d="M9 9v3a3 3 0 0 0 5.12 2.12M15 9.34V4a3 3 0 0 0-5.94-.6"/><path d="M17 16.95A7 7 0 0 1 5 12v-2m14 0v2a7 7 0 0 1-.11 1.23"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+        </button>
+        <button class="dock-btn" id="camBtn" onclick="toggleCam()" title="Camera">
+          <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          <svg class="icon-off hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 16v1a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2m5.66 0H14a2 2 0 0 1 2 2v3.34l1 1L23 7v10"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+        </button>
+        <button class="dock-btn" id="chatBtn" onclick="toggleChat()" title="Chat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span class="chat-badge hidden" id="chatBadge">0</span>
+        </button>
+        <button class="dock-btn" id="screenBtn" onclick="toggleScreenShare()" title="Screen Share">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </button>
+        <button class="dock-btn" onclick="openPanel('settings')" title="Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+        <button class="dock-btn end-call-btn" onclick="endCall()" title="End Call">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07C9.44 17.29 7.76 15.19 6.7 13.6A19.79 19.79 0 0 1 3.63 5a2 2 0 0 1 1.99-2H8a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L9.07 10.49"/><line x1="23" y1="1" x2="1" y2="23"/></svg>
+        </button>
+      </div>
+
+      <!-- Chat Side Panel -->
+      <div class="chat-panel" id="chatPanel">
+        <div class="chat-header">
+          <span>Messages</span>
+          <button onclick="toggleChat()" class="close-chat">✕</button>
+        </div>
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="chat-typing" id="chatTyping"></div>
+        <div class="chat-input-bar">
+          <button class="emoji-btn" onclick="toggleEmoji()">😊</button>
+          <input type="text" id="chatInput" class="chat-input" placeholder="Message..." />
+          <button class="send-btn" onclick="sendChatMessage()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </div>
+        <div class="emoji-picker hidden" id="emojiPicker"></div>
+      </div>
+
+      <!-- Reconnecting overlay -->
+      <div class="reconnecting-overlay hidden" id="reconnectingOverlay">
+        <div class="reconnecting-card">
+          <div class="reconnecting-spinner"></div>
+          <p>Reconnecting...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ STANDALONE CHAT PAGE ══════════════════ -->
+  <section class="page" id="page-chat">
+    <div class="page-container">
+      <button class="back-btn" onclick="navigate('home')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="glass-card chat-setup-card" id="chatSetupCard">
+        <h2 class="card-title">Private Chat</h2>
+        <p class="card-sub">End-to-end encrypted messaging</p>
+        <div class="section-label">Your Name</div>
+        <div class="input-wrap">
+          <input type="text" id="chatUserName" class="luxury-input" placeholder="Enter your name..." maxlength="24" />
+        </div>
+        <div class="chat-code-actions">
+          <button class="primary-btn" onclick="generateChatCode()">
+            <span class="btn-shine"></span>
+            Generate Code
+          </button>
+          <div class="divider-text">— or —</div>
+          <div class="input-wrap">
+            <input type="text" id="chatJoinCode" class="luxury-input code-input" placeholder="Enter 5-digit code" maxlength="5" />
+          </div>
+          <button class="secondary-btn" onclick="joinChat()">Join Chat</button>
+        </div>
+        <div class="generated-code-display hidden" id="generatedCodeDisplay">
+          <div class="code-label">Share this code</div>
+          <div class="big-code" id="generatedCodeValue"></div>
+          <p class="code-hint">Share with your partner to connect</p>
+        </div>
+      </div>
+      <!-- Standalone chat interface -->
+      <div class="standalone-chat hidden" id="standaloneChatInterface">
+        <div class="sc-header">
+          <div class="sc-partner-info">
+            <div class="sc-avatar" id="scPartnerAvatar">?</div>
+            <div class="sc-name" id="scPartnerName">Waiting...</div>
+          </div>
+          <button class="sc-end-btn" onclick="leaveStandaloneChat()">Leave</button>
+        </div>
+        <div class="sc-messages" id="scMessages"></div>
+        <div class="sc-typing" id="scTyping"></div>
+        <div class="sc-input-bar">
+          <input type="text" id="scInput" class="chat-input" placeholder="Message..." />
+          <button class="send-btn" onclick="sendStandaloneMessage()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════ PANELS ══════════════════ -->
+  <div class="panel-backdrop" id="panelBackdrop" onclick="closePanel()"></div>
+
+  <!-- Settings Panel -->
+  <div class="panel" id="panel-settings">
+    <div class="panel-header">
+      <h3>Settings</h3>
+      <button onclick="closePanel()">✕</button>
+    </div>
+    <div class="panel-body">
+      <div class="setting-group">
+        <label class="setting-label">Nickname</label>
+        <input type="text" id="settingNickname" class="luxury-input" placeholder="Your display name" />
+      </div>
+      <div class="setting-group">
+        <label class="setting-label">Camera</label>
+        <select id="settingCamera" class="luxury-select"></select>
+      </div>
+      <div class="setting-group">
+        <label class="setting-label">Microphone</label>
+        <select id="settingMic" class="luxury-select"></select>
+      </div>
+      <div class="setting-group">
+        <label class="setting-label">Speaker</label>
+        <select id="settingSpeaker" class="luxury-select"></select>
+      </div>
+      <div class="setting-group">
+        <label class="setting-label">Video Quality</label>
+        <select id="settingQuality" class="luxury-select">
+          <option value="hd">HD 720p</option>
+          <option value="fhd">Full HD 1080p</option>
+          <option value="sd">SD 480p</option>
+        </select>
+      </div>
+      <div class="setting-toggle-row">
+        <label>Noise Suppression</label>
+        <label class="toggle"><input type="checkbox" id="settingNoise" checked /><span class="slider"></span></label>
+      </div>
+      <div class="setting-toggle-row">
+        <label>Echo Cancellation</label>
+        <label class="toggle"><input type="checkbox" id="settingEcho" checked /><span class="slider"></span></label>
+      </div>
+      <div class="setting-toggle-row">
+        <label>Auto Reconnect</label>
+        <label class="toggle"><input type="checkbox" id="settingReconnect" checked /><span class="slider"></span></label>
+      </div>
+      <div class="setting-toggle-row">
+        <label>Background Blur</label>
+        <label class="toggle"><input type="checkbox" id="settingBlur" /><span class="slider"></span></label>
+      </div>
+      <button class="primary-btn" onclick="saveSettings()">Save Settings</button>
+    </div>
+  </div>
+
+  <!-- Themes Panel -->
+  <div class="panel" id="panel-themes">
+    <div class="panel-header">
+      <h3>Themes</h3>
+      <button onclick="closePanel()">✕</button>
+    </div>
+    <div class="panel-body">
+      <div class="themes-grid" id="themesGrid"></div>
+    </div>
+  </div>
+
+  <!-- About Panel -->
+  <div class="panel" id="panel-about">
+    <div class="panel-header">
+      <h3>About Lumina</h3>
+      <button onclick="closePanel()">✕</button>
+    </div>
+    <div class="panel-body about-body">
+      <div class="about-logo">◈</div>
+      <h4>Lumina</h4>
+      <p>A luxury private communication platform built for intimate, secure, and ephemeral conversations.</p>
+      <div class="about-features">
+        <div class="feature-item">🔐 End-to-end encrypted</div>
+        <div class="feature-item">🚫 Zero data storage</div>
+        <div class="feature-item">👁 No tracking</div>
+        <div class="feature-item">💫 WebRTC peer-to-peer</div>
+        <div class="feature-item">🗑 Auto session deletion</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Privacy Panel -->
+  <div class="panel" id="panel-privacy">
+    <div class="panel-header">
+      <h3>Privacy</h3>
+      <button onclick="closePanel()">✕</button>
+    </div>
+    <div class="panel-body">
+      <p class="privacy-text">Lumina is engineered with a <strong>privacy-first architecture</strong>. All video and audio is transmitted peer-to-peer via WebRTC — it never passes through our servers. Messages are ephemeral and destroyed the moment you leave. We store nothing. We log nothing. We track nobody.</p>
+      <div class="privacy-list">
+        <div class="privacy-item">✓ No database</div>
+        <div class="privacy-item">✓ No message history</div>
+        <div class="privacy-item">✓ No user accounts</div>
+        <div class="privacy-item">✓ No analytics</div>
+        <div class="privacy-item">✓ Rooms auto-delete</div>
+        <div class="privacy-item">✓ ICE/STUN/TURN encryption</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Scripts -->
+  <script src="/socket.io/socket.io.js"></script>
+
+  <script src="components.js"></script>
+  <script src="app.js"></script>
+  <script src="avatar.js"></script>
+  <script src="webrtc.js"></script>
+  <script src="chat.js"></script>
+  <script src="ui.js"></script>
+  <script src="themes.js"></script>
+  <script src="particles.js"></script>
+</body>
+</html>

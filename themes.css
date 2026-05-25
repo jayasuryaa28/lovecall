@@ -1,0 +1,141 @@
+/* ══════════════════════════════════════════════
+   LUMINA THEME SYSTEM — 8 Ultra-Premium Themes
+══════════════════════════════════════════════ */
+
+/* ── 1. MIDNIGHT BLACK (default) ──────────── */
+[data-theme="midnight"] {
+  --bg: #080810;
+  --bg-2: #0d0d1a;
+  --text: #f0eeff;
+  --text-dim: #7a7899;
+  --text-muted: #3d3c52;
+  --accent: #a78bfa;
+  --accent-2: #7c3aed;
+  --accent-border: rgba(167, 139, 250, 0.3);
+  --accent-glow: rgba(167, 139, 250, 0.15);
+  --accent-shadow: rgba(167, 139, 250, 0.25);
+  --accent-glass: rgba(167, 139, 250, 0.08);
+  --particle-color: rgba(167, 139, 250, 0.4);
+}
+
+/* ── 2. ROYAL GOLD ────────────────────────── */
+[data-theme="royal-gold"] {
+  --bg: #0a0800;
+  --bg-2: #120f02;
+  --text: #fff9e6;
+  --text-dim: #8a7a50;
+  --text-muted: #4a3f25;
+  --accent: #f4c842;
+  --accent-2: #d4922a;
+  --accent-border: rgba(244, 200, 66, 0.3);
+  --accent-glow: rgba(244, 200, 66, 0.12);
+  --accent-shadow: rgba(244, 200, 66, 0.25);
+  --accent-glass: rgba(244, 200, 66, 0.07);
+  --particle-color: rgba(244, 200, 66, 0.35);
+}
+
+/* ── 3. NEON PURPLE ───────────────────────── */
+[data-theme="neon-purple"] {
+  --bg: #060010;
+  --bg-2: #0c0018;
+  --text: #f5e8ff;
+  --text-dim: #7a5c99;
+  --text-muted: #3d2d52;
+  --accent: #d946ef;
+  --accent-2: #7c3aed;
+  --accent-border: rgba(217, 70, 239, 0.35);
+  --accent-glow: rgba(217, 70, 239, 0.15);
+  --accent-shadow: rgba(217, 70, 239, 0.3);
+  --accent-glass: rgba(217, 70, 239, 0.08);
+  --particle-color: rgba(217, 70, 239, 0.4);
+}
+
+/* ── 4. ROSE LOVE ─────────────────────────── */
+[data-theme="rose"] {
+  --bg: #0f0508;
+  --bg-2: #180810;
+  --text: #ffe8f0;
+  --text-dim: #9a6070;
+  --text-muted: #5a3040;
+  --accent: #fb7185;
+  --accent-2: #e11d48;
+  --accent-border: rgba(251, 113, 133, 0.3);
+  --accent-glow: rgba(251, 113, 133, 0.12);
+  --accent-shadow: rgba(251, 113, 133, 0.25);
+  --accent-glass: rgba(251, 113, 133, 0.08);
+  --particle-color: rgba(251, 113, 133, 0.4);
+}
+
+/* ── 5. OCEAN BLUE ────────────────────────── */
+[data-theme="ocean"] {
+  --bg: #000a14;
+  --bg-2: #001020;
+  --text: #e0f4ff;
+  --text-dim: #4080a0;
+  --text-muted: #203040;
+  --accent: #38bdf8;
+  --accent-2: #0284c7;
+  --accent-border: rgba(56, 189, 248, 0.3);
+  --accent-glow: rgba(56, 189, 248, 0.12);
+  --accent-shadow: rgba(56, 189, 248, 0.25);
+  --accent-glass: rgba(56, 189, 248, 0.07);
+  --particle-color: rgba(56, 189, 248, 0.35);
+}
+
+/* ── 6. EMERALD GREEN ─────────────────────── */
+[data-theme="emerald"] {
+  --bg: #010f08;
+  --bg-2: #031510;
+  --text: #e0fff0;
+  --text-dim: #408060;
+  --text-muted: #1a3a28;
+  --accent: #34d399;
+  --accent-2: #059669;
+  --accent-border: rgba(52, 211, 153, 0.3);
+  --accent-glow: rgba(52, 211, 153, 0.12);
+  --accent-shadow: rgba(52, 211, 153, 0.25);
+  --accent-glass: rgba(52, 211, 153, 0.07);
+  --particle-color: rgba(52, 211, 153, 0.35);
+}
+
+/* ── 7. SUNSET ORANGE ─────────────────────── */
+[data-theme="sunset"] {
+  --bg: #0f0600;
+  --bg-2: #180900;
+  --text: #fff0e0;
+  --text-dim: #9a7050;
+  --text-muted: #5a3820;
+  --accent: #fb923c;
+  --accent-2: #ea580c;
+  --accent-border: rgba(251, 146, 60, 0.3);
+  --accent-glow: rgba(251, 146, 60, 0.12);
+  --accent-shadow: rgba(251, 146, 60, 0.25);
+  --accent-glass: rgba(251, 146, 60, 0.07);
+  --particle-color: rgba(251, 146, 60, 0.35);
+}
+
+/* ── 8. ICE WHITE ─────────────────────────── */
+[data-theme="ice"] {
+  --bg: #f8f9ff;
+  --bg-2: #f0f2fc;
+  --text: #0a0a1a;
+  --text-dim: #5a6080;
+  --text-muted: #9099bf;
+  --accent: #4f46e5;
+  --accent-2: #7c3aed;
+  --accent-border: rgba(79, 70, 229, 0.25);
+  --accent-glow: rgba(79, 70, 229, 0.1);
+  --accent-shadow: rgba(79, 70, 229, 0.2);
+  --accent-glass: rgba(79, 70, 229, 0.06);
+  --particle-color: rgba(79, 70, 229, 0.3);
+  --glass: rgba(255,255,255,0.7);
+  --glass-border: rgba(0,0,0,0.08);
+  --glass-hover: rgba(255,255,255,0.9);
+}
+
+/* Smooth theme transitions */
+body {
+  transition:
+    background-color 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+    color 0.4s ease;
+}
